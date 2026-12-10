@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import WhatsAppIcon from '../components/WhatsAppIcon.astro';
+import { journeyGroups } from '../data/journeys.js';
+import { whatsappLink } from '../data/site.js';
+const total = journeyGroups.reduce((n, g) => n + g.journeys.length, 0);
+---
+<Base title="Journeys" overlayHeader description="Wildlife expeditions, Himalayan treks, 6,000 m peaks and cultural journeys in Ladakh, Zanskar, Bhutan, Sikkim and across India – every one tailored to you.">
+  <Hero image="/images/temp/ladakh-peaks.jpg" eyebrow="Journeys" title="Where shall we <span class='accent'>take you?</span>" position="center 40%">
+    <p>{total} journey ideas in four kinds of travel. Every one can be shaped to your dates, pace and group – or booked just for you.</p>
+  </Hero>
+
+  <nav class="jnav" aria-label="Kinds of journey">
+    <div class="wrap jnav__inner">
+      {journeyGroups.map((g) => (
+        <a href={`#${g.id}`}>{g.label}<span>{g.journeys.length}</span></a>
+      ))}
+    </div>
+  </nav>
+
+  {journeyGroups.map((g, gi) => (
+    <section id={g.id} class:list={['section', 'jgroup', { 'section--paper': gi % 2 === 1 }]}>
+      <div class="wrap jgroup__grid">
+        <header class="jgroup__head">
+          <img src={g.image} alt="" loading="lazy" />
+          <span class="eyebrow">{String(gi + 1).padStart(2, '0')} · {g.label}</span>
+          <h2>{g.title}</h2>
+          <p>{g.intro}</p>
+        </header>
+        <ol class="jlist">
+          {g.journeys.map((j) => (
+            <li class="journey reveal">
+              <div class="journey__tags">
+                {j.tashi && <span class="tag tag--tashi">Led by Tashi</span>}
+                {j.tags.map((t) => <span class="tag">{t}</span>)}
+              </div>
+              <h3>{j.title}</h3>
+              <p>{j.text}</p>
+              <div class="journey__ask">
+                <a href={whatsappLink(`Hello Gesar Travel! I’m interested in “${j.title}”. Could you tell me more?`)} target="_blank" rel="noopener" class="ask ask--wa"><WhatsAppIcon />Ask on WhatsApp</a>
+                <a href="/contact/#inquiry" class="ask">Plan it with the trip builder →</a>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  ))}
+
+  <hr class="flagline" />
+  <section class="section section--slate">
+    <div class="wrap narrow center">
+      <span class="eyebrow">Not quite it?</span>
+      <h2>Every journey here is a starting point</h2>
+      <p class="lead" style="color:rgba(255,255,255,.8)">Mix a trek with a wildlife week, add a festival, slow it down or make it harder. Tell us what you have in mind and we’ll design it with you.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:32px">
+        <a href="/contact/#inquiry" class="btn btn--saffron">Build your trip</a>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn--wa"><WhatsAppIcon />WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jnav { position: sticky; top: 71px; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .jnav__inner { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+  .jnav a { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid var(--line);
+    border-radius: 999px; text-decoration: none; font-size: 0.9rem; color: var(--ink); white-space: nowrap; }
+  .jnav a:hover { border-color: var(--ink); }
+  .jnav span { font-size: 0.75rem; color: var(--ink-soft); }
+
+  .jgroup { scroll-margin-top: 120px; }
+  .jgroup__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .jgroup__head { position: sticky; top: 140px; }
+  .jgroup__head img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: 24px; }
+  .jgroup__head p { color: var(--ink-soft); }
+
+  .jlist { list-style: none; margin: 0; padding: 0; counter-reset: j; }
+  .journey { counter-increment: j; position: relative; padding: 28px 0 28px 64px; border-top: 1px solid var(--line); }
+  .journey:last-child { border-bottom: 1px solid var(--line); }
+  .journey::before { content: counter(j, decimal-leading-zero); position: absolute; left: 0; top: 26px;
+    font-family: var(--serif); font-size: 1.8rem; line-height: 1; color: var(--saffron-deep); }
+  .journey h3 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); margin: 10px 0 10px; }
+  .journey p { color: var(--ink-soft); margin-bottom: 16px; }
+  .journey__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+    background: var(--paper-deep); color: var(--ink-soft); }
+  .section--paper .tag { background: var(--white); }
+  .tag--tashi { background: var(--saffron); color: var(--ink); }
+  .journey__ask { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 0.9rem; }
+  .ask { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); font-weight: 600; text-decoration: none; }
+  .ask:hover { text-decoration: underline; }
+  .ask--wa { color: #128c4a; }
+  .ask :global(svg) { width: 18px; height: 18px; }
+
+  @media (max-width: 860px) {
+    .jgroup__grid { grid-template-columns: 1fr; }
+    .jgroup__head { position: static; }
+    .jgroup__head img { aspect-ratio: 16 / 9; }
+    .journey { padding-left: 48px; }
+    .journey::before { font-size: 1.4rem; }
+  }
+</style>

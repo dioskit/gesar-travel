@@ -1,14 +1,32 @@
-// Bios lightly edited from the old website's Team page.
+// Founder story: client's text (Dec 2026), lightly edited.
+export const founder = {
+  name: 'Tashi Wangail',
+  role: 'Founder',
+  image: '/images/temp/team-tashi.jpg',
+  headline: 'Born in the mountains, guiding since 1988',
+  facts: [
+    { value: '1969', label: 'Born in Ladakh' },
+    { value: '1988', label: 'Guiding full-time' },
+    { value: '2004', label: 'Founded Gesar Travel' },
+    { value: '7', label: 'Languages spoken' },
+  ],
+  bio: [
+    'Born in Ladakh in 1969, Tashi spent his childhood herding the family’s livestock on high summer pastures – learning to track predators, spot birds and read the mountains long before he went to a monastery boarding school at the age of eleven.',
+    'His real education happened on the trails during school holidays, assisting trekking crews and picking up geography, natural history and languages from international guests. After earning his mountaineering certificate from the Himalayan Mountaineering Institute (HMI), he began guiding full-time in 1988 for leading tour operators from Europe, the USA and Australia, before officially registering Gesar Travel in Leh in 2004.',
+    'Tashi speaks seven languages, including English, German, Tibetan and Ladakhi – and has just started on French. He has travelled all over India, from the far south to the Northeast and across the western and central states, as well as Europe, North America, Mongolia and Morocco. Today, as the father of three sons growing up in Austria, he splits his year between Europe and the Himalayas: around half the year with his boys, including two full months together in Ladakh every year.',
+    'This two-world perspective shapes every trip we design. Tashi personally accompanies most of our winter, spring and autumn wildlife expeditions in Ladakh and our wildlife safaris across India, while still heading into the mountains every week in the peak summer season and summiting several 6,000-metre peaks every year.',
+  ],
+};
+
+export const crewValues = [
+  { title: '100% local & fairly paid', text: 'We believe responsible tourism starts at home. Every member of our local crew is paid fairly and promptly, so the benefits of your journey go directly to Ladakhi families and communities.' },
+  { title: 'Leadership earned through experience', text: 'Within our team, hierarchy comes naturally from years of mountain experience and clear responsibility. Senior guides and veteran crew members mentor younger staff, keeping standards high on every route.' },
+  { title: 'Knowledgeable & passionate', text: 'Born and raised in the Himalayas, our crew knows Ladakh’s passes, wildlife habitats and traditions intimately – and takes genuine pride in sharing their homeland.' },
+  { title: 'Kind, calm & reliable', text: 'From driving high mountain roads safely to cooking warm, nourishing meals at 4,500 metres, our team treats every guest with genuine Ladakhi hospitality and care.' },
+];
+
+// Team bios lightly edited from the old website's Team page.
 export const team = [
-  {
-    name: 'Tashi Wangail',
-    role: 'Founder & Head India',
-    image: '/images/temp/team-tashi.jpg',
-    bio: [
-      'Tashi was born in 1969 in Nubra, northern Ladakh. Coming from a humble background, he is a true self-made man. He started out doing back-office work in the tourism industry, learned everything needed to guide tours, and for the following years worked very successfully as a tour guide – not only in Ladakh, but in almost every region of the Indian Himalayas, Rajasthan and Bhutan. In 2004 he founded Gesar Travel in Leh.',
-      'Tashi knows his home country like the back of his hand, assesses situations realistically and stays calm at all times. Having lived in the West for many years himself, he is the perfect link between guests and hosts. He is still a dedicated mountain and nature lover who takes every chance to be out in the field.',
-    ],
-  },
   {
     name: 'Tsering Dolma',
     role: 'Organisation',

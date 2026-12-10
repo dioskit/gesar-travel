@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { team } from '../data/team.js';
+import { team, founder, crewValues } from '../data/team.js';
 ---
-<Base title="Team" description="Meet the Gesar Travel team – guides and organisers from Nubra, Zanskar and across Ladakh.">
+<Base title="Team" description="Meet Tashi Wangail, guiding in the Himalayas since 1988, and our 100% local crew of guides, cooks, drivers, horsemen and wildlife spotters from Ladakh.">
   <section class="section section--paper">
     <div class="wrap split">
       <div>
@@ -23,7 +23,49 @@ import { team } from '../data/team.js';
     </div>
   </section>
 
+  <section class="section founder" id="tashi">
+    <div class="wrap founder__grid">
+      <div class="founder__side reveal">
+        <img src={founder.image} alt={`Portrait of ${founder.name}`} loading="lazy" />
+        <dl class="founder__facts">
+          {founder.facts.map((f) => (<div><dt>{f.value}</dt><dd>{f.label}</dd></div>))}
+        </dl>
+      </div>
+      <div class="founder__text reveal">
+        <span class="eyebrow">Meet {founder.name} · {founder.role}</span>
+        <h2>Born in the mountains, <span class="accent">guiding since 1988</span></h2>
+        {founder.bio.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+        <a href="/journeys/#wildlife" class="btn btn--ghost">Journeys Tashi leads himself</a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="flagline" />
+
+  <section class="section section--slate crew">
+    <div class="wrap">
+      <div class="crew__head">
+        <span class="eyebrow">Our crew</span>
+        <h2>100% local. Built on trust, experience <span class="accent">& fair pay.</span></h2>
+        <p class="lead">
+          A great Himalayan journey depends on the people beside you on the trail. Our whole crew – guides, cooks,
+          drivers, horsemen and wildlife spotters – are local people from Ladakh: trusted colleagues we have worked
+          with for many years, not seasonal hires.
+        </p>
+      </div>
+      <ol class="crew__values">
+        {crewValues.map((v) => (
+          <li class="reveal"><h3>{v.title}</h3><p>{v.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <section class="section">
+    <div class="wrap">
+      <span class="eyebrow">Guides & organisers</span>
+      <h2>The people you’ll meet</h2>
+    </div>
     <div class="wrap grid grid--3 team">
       {team.map((m) => (
         <article>
@@ -38,9 +80,38 @@ import { team } from '../data/team.js';
 </Base>
 
 <style>
-  .team { gap: 64px 40px; }
+  .founder__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .founder__side { position: sticky; top: 110px; }
+  .founder__side img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+  .founder__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 28px 0 0; }
+  .founder__facts div { border-top: 2px solid var(--saffron); padding-top: 10px; }
+  .founder__facts dt { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
+  .founder__facts dd { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
+  .founder__text h2 { margin-bottom: 28px; }
+  .founder__text p { color: var(--ink-soft); }
+  .founder__text .lead { color: var(--ink); }
+  .founder__text .btn { margin-top: 16px; }
+
+  .crew__head { max-width: 760px; }
+  .crew__head .lead { color: rgba(255, 255, 255, 0.8); }
+  .crew__values { list-style: none; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; counter-reset: v;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+  .crew__values li { counter-increment: v; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 20px; }
+  .crew__values li::before { content: counter(v, decimal-leading-zero); display: block; font-family: var(--serif); font-size: 2.4rem; color: var(--saffron); line-height: 1; margin-bottom: 16px; }
+  .crew__values h3 { font-size: 1.25rem; margin-bottom: 10px; }
+  .crew__values p { color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; margin: 0; }
+
+  .team { gap: 64px 40px; margin-top: 48px; }
   .team img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
   .team h3 { margin-bottom: 6px; }
   .team .eyebrow { margin-bottom: 16px; }
   .team p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  @media (max-width: 1000px) { .crew__values { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 800px) {
+    .founder__grid { grid-template-columns: 1fr; }
+    .founder__side { position: static; }
+    .founder__side img { aspect-ratio: 1; max-width: 420px; }
+  }
+  @media (max-width: 560px) { .crew__values { grid-template-columns: 1fr; } }
 </style>
