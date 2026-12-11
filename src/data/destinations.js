@@ -6,12 +6,15 @@ export const destinations = [
     name: 'Ladakh',
     tagline: 'Our home. High desert, living Buddhism and some of the finest trekking in the Himalayas.',
     image: '/images/site/ladakh-card.jpg',
+    badge: 'Our home',
+    height: 'Leh · 3,500 m',
   },
   {
     slug: 'bhutan',
     name: 'Bhutan',
     tagline: 'The last Himalayan kingdom – dzongs, forests and festivals in a country that measures happiness.',
-    image: '/images/temp/dest-bhutan.jpg',
+    image: '/images/site/film-dzong.jpg',
+    height: 'Thimphu · 2,330 m',
     building: true,
     intro: [
       'Bhutan is a small Buddhist kingdom in the eastern Himalayas, between India and Tibet. Forests still cover most of the country, fortress monasteries (dzongs) dominate the valleys and the tsechu festivals bring whole villages together.',
@@ -22,7 +25,8 @@ export const destinations = [
     slug: 'sikkim-darjeeling',
     name: 'Sikkim & Darjeeling',
     tagline: 'Kangchenjunga views, tea gardens and Buddhist monasteries in the green eastern Himalayas.',
-    image: '/images/site/darjeeling-about.jpg',
+    image: '/images/site/sikkim-tea-garden.jpg',
+    height: 'Gangtok · 1,650 m',
     intro: [
       'Sikkim and Darjeeling lie in the eastern Himalayas, beneath Kangchenjunga – at 8,586 m the third-highest mountain on earth. Monsoon rains make this a green world of rhododendron forests, tea gardens and cardamom fields, in sharp contrast to dry Ladakh.',
       'Sikkim requires an Inner Line Permit for foreign visitors, and some areas need additional protected-area permits. We arrange these for you.',
@@ -32,7 +36,8 @@ export const destinations = [
     slug: 'north-india',
     name: 'North India',
     tagline: 'Rajasthan’s forts and palaces, the Ganges at Varanasi, and the hill country of Himachal and Uttarakhand.',
-    image: '/images/site/northindia-card.jpg',
+    image: '/images/site/northindia-ghats.jpg',
+    height: 'Delhi to Varanasi',
     building: true,
     intro: [
       'North India is the perfect complement to a Himalayan journey: the desert forts and palaces of Rajasthan, the ghats of Varanasi on the Ganges, the Taj Mahal in Agra, and the hill stations and temples of Himachal Pradesh and Uttarakhand.',

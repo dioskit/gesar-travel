@@ -18,17 +18,19 @@ const { j } = Astro.props;
 </li>
 
 <style>
-  .journey { counter-increment: j; position: relative; padding: 26px 0 26px 56px; border-top: 1px solid var(--line); list-style: none; }
-  .journey:last-child { border-bottom: 1px solid var(--line); }
-  .journey::before { content: counter(j, decimal-leading-zero); position: absolute; left: 0; top: 28px; font: 500 .95rem/1 var(--mono); color: var(--forest); }
+  .journey { counter-increment: j; position: relative; padding: 24px 28px 24px 68px; list-style: none; background: var(--white); border-radius: var(--radius);
+    box-shadow: var(--shadow); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+  .journey + .journey { margin-top: 12px; }
+  .journey:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+  .journey::before { content: counter(j, decimal-leading-zero); position: absolute; left: 26px; top: 27px; font: 500 .85rem/1 var(--mono); color: var(--muted); }
   .journey__title { font: 800 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--display); letter-spacing: -.02em; text-transform: none; color: var(--ink); margin: 10px 0; }
   .journey p { color: var(--ink-soft); margin-bottom: 14px; }
   .journey__tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag { padding: 3px 9px; border-radius: 2px; background: var(--stone); color: var(--ink-soft); }
-  .tag--tashi { background: var(--ochre); color: var(--ink); }
+  .tag { padding: 5px 10px; border-radius: 999px; background: var(--stone); color: var(--forest); font-size: .68rem; }
+  .tag--tashi { background: var(--forest); color: var(--white); }
   .journey__ask { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; }
   .ask { display: inline-flex; align-items: center; gap: 6px; color: var(--forest); font-weight: 600; text-decoration: none; }
   .ask:hover { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; }
   .ask--wa { color: #128c4a; }
-  @media (max-width: 860px) { .journey { padding-left: 40px; } }
+  @media (max-width: 860px) { .journey { padding: 20px 20px 20px 52px; } .journey::before { left: 18px; top: 23px; } }
 </style>
