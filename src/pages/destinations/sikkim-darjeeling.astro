@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import { destinations } from '../../data/destinations.js';
+const d = destinations.find((x) => x.slug === 'sikkim-darjeeling')!;
+
+const gallery = [
+  { src: '/images/site/darjeeling-about.jpg', alt: 'Tea pickers in a Darjeeling tea garden' },
+  { src: '/images/site/sikkim-tea.jpg', alt: 'Green tea garden slopes' },
+  { src: '/images/site/sikkim-dusk.jpg', alt: 'Trees silhouetted against an evening sky in Sikkim' },
+  { src: '/images/site/sikkim-kids.jpg', alt: 'Children in Sikkim' },
+];
+---
+<Base title="Sikkim & Darjeeling" overlayHeader description={d.tagline}>
+  <Hero image="/images/site/darjeeling-about.jpg" eyebrow="Destinations" title="Sikkim &amp; <span class='accent'>Darjeeling</span>" position="center 40%">
+    <p>{d.tagline}</p>
+  </Hero>
+
+  <nav class="pagenav" aria-label="On this page">
+    <div class="wrap pagenav__inner">
+      <a href="#about">About</a><a href="#kangchenjunga">Kangchenjunga</a><a href="#facts">Facts</a>
+      <a href="#see">Worth seeing</a><a href="#links">Links</a><a href="#gallery">Gallery</a>
+    </div>
+  </nav>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap split split--wide-img">
+      <div>
+        <span class="eyebrow">Sikkim &amp; Darjeeling</span>
+        <h2>The green side of <span class="accent">the Himalayas</span></h2>
+        {d.intro.map((p: string, i: number) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+      </div>
+      <img src="/images/site/darjeeling-about.jpg" alt="Tea pickers in a Darjeeling tea garden" class="ratio-4-3" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- Kangchenjunga -->
+  <section class="section section--slate" id="kangchenjunga">
+    <div class="wrap split split--reverse">
+      <div>
+        <span class="eyebrow">The Kangchenjunga</span>
+        <h2>8,586 m – the <span class="accent">third-highest</span> mountain on earth</h2>
+        <p class="note">Text about Kangchenjunga to come.</p>
+      </div>
+      <div class="photo-placeholder ratio-4-3">Kangchenjunga photo to come</div>
+    </div>
+  </section>
+
+  <!-- Facts & figures -->
+  <section class="section section--paper" id="facts">
+    <div class="wrap">
+      <span class="eyebrow">Facts &amp; figures</span>
+      <h2>At a glance</h2>
+      <div class="facts2">
+        <div class="facts">
+          <h3>Sikkim</h3>
+          <p class="note">Facts and figures for Sikkim to come.</p>
+        </div>
+        <div class="facts">
+          <h3>Darjeeling</h3>
+          <p class="note">Facts and figures for Darjeeling to come.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worth seeing -->
+  <section class="section" id="see">
+    <div class="wrap narrow">
+      <span class="eyebrow">Worth seeing &amp; activities</span>
+      <h2>What to see and do</h2>
+      <p class="note">Highlights and activities to come.</p>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section class="section section--paper" id="links">
+    <div class="wrap narrow">
+      <span class="eyebrow">Links &amp; further information</span>
+      <h2>Read more</h2>
+      <p class="note">Useful links to come.</p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <span class="eyebrow">Gallery</span>
+      <h2>Sikkim &amp; Darjeeling in pictures</h2>
+      <div class="gallery">
+        {gallery.map((g) => <img src={g.src} alt={g.alt} loading="lazy" />)}
+      </div>
+      <div style="margin-top:48px; display:flex; gap:16px; flex-wrap:wrap">
+        <a href="/contact/#inquiry" class="btn">Ask about Sikkim &amp; Darjeeling</a>
+        <a href="/destinations/" class="btn btn--ghost">All destinations</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pagenav { position: sticky; top: 71px; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .pagenav__inner { display: flex; gap: 22px; overflow-x: auto; padding-top: 14px; padding-bottom: 14px; scrollbar-width: none; }
+  .pagenav a { flex: none; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .pagenav a:hover { color: var(--forest); }
+  section[id] { scroll-margin-top: 120px; }
+  .section--slate .note { background: rgba(255,255,255,.08); color: #e8eee9; }
+  .facts2 { display: grid; gap: 24px; margin-top: 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .facts { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); }
+  .gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); margin-top: 40px; }
+  .gallery img { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; border-radius: var(--radius); }
+</style>

@@ -3,34 +3,39 @@ import Base from '../layouts/Base.astro';
 import InquiryForm from '../components/InquiryForm.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { contact, whatsappLink } from '../data/site.js';
+import { googleRating } from '../data/reviews.js';
 ---
-<Base title="Contact" description="Plan your Himalayan trip with Gesar Travel – build your trip in a few steps, or message us on WhatsApp.">
+<Base title="Contact" description="Contact Gesar Travel in Leh, Ladakh – by e-mail at office@gesar-travel.com, with the trip builder, or on WhatsApp.">
   <section class="section section--paper contact-top">
     <div class="wrap split">
       <div>
         <span class="eyebrow">Contact</span>
         <h1>Let’s plan your <span class="accent">journey</span></h1>
-        <p class="lead">Three ways to reach us – pick whatever is easiest for you.</p>
+        <p class="lead">For all questions regarding travel to Ladakh and India, please contact us by e-mail.</p>
+        <a href={`mailto:${contact.email}`} class="mail">E: {contact.email}</a>
+        <p class="muted">
+          We ask for your understanding if it sometimes takes a few days for us to reply – we are a small team and
+          are often out exploring.
+        </p>
         <div class="ways">
           <a href="#inquiry" class="way">
             <span class="way__n">01</span>
             <strong>Build your trip</strong>
-            <span>Six quick steps, about two minutes.</span>
+            <span>Six quick steps – the answers arrive as an e-mail or WhatsApp.</span>
           </a>
           <a href={whatsappLink()} target="_blank" rel="noopener" class="way way--wa">
             <span class="way__n"><WhatsAppIcon size={22} /></span>
             <strong>WhatsApp</strong>
-            <span>Chat with us directly – voice notes welcome.</span>
+            <span>For quick questions.</span>
           </a>
-          <a href={`mailto:${contact.email}`} class="way">
-            <span class="way__n">@</span>
-            <strong>Email</strong>
-            <span>{contact.email}</span>
+          <a href={googleRating.url} target="_blank" rel="noopener" class="way">
+            <span class="way__n">★</span>
+            <strong>Find us in Leh</strong>
+            <span>Google Maps · {googleRating.score} ★ from {googleRating.count} reviews</span>
           </a>
         </div>
-        <p class="muted">We are a small team and often out in the mountains – please give us a few days to reply.</p>
       </div>
-      <img src="/images/temp/contact-kitchen.jpg" alt="Tea in a traditional Ladakhi kitchen" class="ratio-4-5" />
+      <img src="/images/site/contact-banner.jpg" alt="A guest relaxing beside a dining tent at a trekking camp in Ladakh" class="ratio-4-5" />
     </div>
   </section>
 
@@ -49,10 +54,12 @@ import { contact, whatsappLink } from '../data/site.js';
     padding: 16px 18px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
     text-decoration: none; transition: border-color .2s, transform .2s;
   }
-  .way:hover { border-color: var(--ink); transform: translateX(4px); }
-  .way__n { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--paper); font: 600 .9rem var(--sans); color: var(--saffron-deep); }
-  .way strong { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; }
+  .way:hover { border-color: var(--forest); transform: translateX(4px); }
+  .way__n { grid-row: span 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--stone); font: 500 .9rem var(--mono); color: var(--forest); }
+  .way strong { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 1.3rem; }
   .way span:last-child { color: var(--ink-soft); font-size: .9rem; }
   .way--wa .way__n { background: #25d366; color: #0b3d1e; }
-  .muted { color: var(--ink-soft); font-size: .92rem; }
+  .muted { color: var(--ink-soft); font-size: 1rem; }
+  .mail { display: inline-block; margin: 4px 0 20px; font: 900 clamp(1.4rem, 2.6vw, 2rem)/1.1 var(--display); letter-spacing: -.03em; color: var(--forest); text-decoration: none; border-bottom: 3px solid var(--ochre); }
+  .mail:hover { color: var(--forest-light); }
 </style>

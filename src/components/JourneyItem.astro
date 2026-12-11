@@ -1,0 +1,34 @@
+---
+import WhatsAppIcon from './WhatsAppIcon.astro';
+import { whatsappLink } from '../data/site.js';
+interface Props { j: { title: string; text: string; tags?: string[]; tashi?: boolean } }
+const { j } = Astro.props;
+---
+<li class="journey reveal">
+  <div class="journey__tags">
+    {j.tashi && <span class="tag tag--tashi">Led by Tashi</span>}
+    {(j.tags ?? []).map((t) => <span class="tag">{t}</span>)}
+  </div>
+  <h4 class="journey__title">{j.title}</h4>
+  <p>{j.text}</p>
+  <div class="journey__ask">
+    <a href={whatsappLink(`Hello Gesar Travel! I’m interested in “${j.title}”. Could you tell me more?`)} target="_blank" rel="noopener" class="ask ask--wa"><WhatsAppIcon size={18} />Ask on WhatsApp</a>
+    <a href="/contact/#inquiry" class="ask">Plan it with the trip builder →</a>
+  </div>
+</li>
+
+<style>
+  .journey { counter-increment: j; position: relative; padding: 26px 0 26px 56px; border-top: 1px solid var(--line); list-style: none; }
+  .journey:last-child { border-bottom: 1px solid var(--line); }
+  .journey::before { content: counter(j, decimal-leading-zero); position: absolute; left: 0; top: 28px; font: 500 .95rem/1 var(--mono); color: var(--forest); }
+  .journey__title { font: 800 clamp(1.15rem, 1.7vw, 1.4rem)/1.2 var(--display); letter-spacing: -.02em; text-transform: none; color: var(--ink); margin: 10px 0; }
+  .journey p { color: var(--ink-soft); margin-bottom: 14px; }
+  .journey__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { padding: 3px 9px; border-radius: 2px; background: var(--stone); color: var(--ink-soft); }
+  .tag--tashi { background: var(--ochre); color: var(--ink); }
+  .journey__ask { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; }
+  .ask { display: inline-flex; align-items: center; gap: 6px; color: var(--forest); font-weight: 600; text-decoration: none; }
+  .ask:hover { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; }
+  .ask--wa { color: #128c4a; }
+  @media (max-width: 860px) { .journey { padding-left: 40px; } }
+</style>

@@ -1,0 +1,158 @@
+-- font instructions:
+This combination captures ~90% of Businessweek’s high-impact editorial energy without licensing costs:
+Headlines & Cover Typography: Inter (ExtraBold / Black) or Plus Jakarta Sans (ExtraBold)
+How to style it: Set headlines in Bold/Black, use tight letter-spacing (-0.02em to -0.03em), and tight line-height (1.05–1.15).
+Long-Form Articles & Editorial Features: Libre Baskerville or Newsreader
+Why it works: Newsreader was literally designed for modern digital journalism—crisp, authoritative, and easy on the eyes for multi-page articles, just like Businessweek’s feature spreads.
+Charts, Data Callouts, Tags & Captions: IBM Plex Sans or Space Grotesk (for section labels)
+How to style it: Use uppercase IBM Plex Sans or IBM Plex Mono with wide tracking (+0.08em) for department tags (e.g., FINANCE, MARKETS, TECH) and tabular numbers for stats.
+
+-- STYLE AND THEME
+    RoleColor NameHex CodeUsage NotesPrimary BackgroundAlabaster Grey#F8F9FAMain canvas; 
+    softer on the eyes than pure white.Secondary SurfaceWarm Stone#ECEEEBCards, subtle section dividers, and sidebar containers.Primary TextCharcoal Slate#1C1E1DHeadings and body copy; 
+    provides crisp, high-contrast legibility.Muted Text / BordersPewter Grey#6C726ECaptions, metadata, inactive links, and 1px hairline borders (#D5D9D6).
+    Primary AccentDeep Sage / Forest#2D4F3EPrimary buttons, active navigation states, and key brand elements.Highlight / CTA PopOchre Mustard#E5B83BMicro-interactions, badges, hover states, and secondary callouts.
+
+    How to Apply It (60-30-10 Rule)
+        - 60% Greys (#F8F9FA, #ECEEEB, #1C1E1D): Keep the layout spacious with plenty of off-white/light-grey breathing room and dark charcoal typography.
+
+        - 30% Green (#2D4F3E): Use this as your grounding brand color for primary buttons, footer backgrounds, or large structural blocks. (For a lighter variant on hover states, use #3D6853).
+
+        - 10% Yellow (#E5B83B): Avoid using bright yellow for large backgrounds or white text (contrast will fail). Instead, use muted ochre/mustard strictly for small highlights—like a dot indicator, a tag badge, an underline accent, or a button hover fill paired with #1C1E1D dark text.
+-- google maps link
+    https://www.google.com/maps/place/Gesar+Travel/@34.1654402,77.5833507,3a,75y,90t/data=!3m8!1e2!3m6!1sCIABIhD4nivYF0ei3yNkI_wk_0oP!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgrass-cs%2FAABkmLdiOI8BMXNE7VUxXD8iVkt2D2nbtCXSmACxeUQT_W7z49PS8o8eRQxJTrpZhC6NeXHv4UfqBenc3xLM8aqINYPkSeRuU-5pyWb7Fpj00b-4XsjkgYVMdhqfygujrdgaTmHUTaQ255hNEOI%3Dk-no!7i4622!8i3163!4m8!3m7!1s0x38fdeb3fb9e78b7b:0xd6304d2230a40427!8m2!3d34.1654402!4d77.5833507!9m1!1b1!16s%2Fg%2F11b6hp4xhr?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3Dget reviews and review pictures from maps 
+
+-- 
+HOME
+    who we are 
+    our journey
+
+DESTINATIONS
+    Ladakh (
+        //something about ladakh -> ladakh-picture1
+        //facts and figures -> map pictures
+        //the tibetian buddhism part
+        //people of ladakh
+        //Experience Ladakh actively -> 
+            Climbing Expeditions, 
+            trekking, 
+            sightseeing and more
+        // wildlife in ladakh 
+        //botique tours
+        // gallery path: new-photos/ladakh-gallery (images are to be put in a Sequence )
+        // blogs
+    )
+    Sikkim & Darjeeling (
+        //something about darjeeling and Sikkim -> image of darjeeling
+        //The Kangchenjunga -> image of kanchenchunga
+        //facts and figures (
+            one section for sikkim 
+            one section for Darjeeling
+        )
+        //worth seeing and activities
+        //Links & Further Information
+        //gallery
+    )
+    North India (
+        // MENTION THAT IT IS BEING BUILT
+    )
+    Bhutan (
+        // MENTION THAT IT IS BEING BUILT
+    )
+TOURS
+    INDIVIDUAL TOURS (flagship service) (
+        //some inforation about individual tours -> images
+        //how does it work
+        What should I include in my inquiry?
+            The more detailed you describe what you have in mind, the more likely it is that we can put together a trip that really suits you. So feel free to be a little more detailed.
+            Your Name
+            E-Mail
+            Where do you want to go?
+            What activities should define your trip?
+            How long may your trip last?
+            For how many people should we plan the trip?
+            Should national and/or international flights be included?
+            What season/month would you like to travel? Do you already have an exact date in mind?
+            Which accommodations may be included? e.g.: Luxury hotels, standard hotels, clean guesthouses, deluxe homestays, homestays with farmers (very simple), deluxe camps (tents with beds), lodges.
+        Only for trekking trips:
+            What is the maximum number of hours per day you can walk? e.g.: maximum 4, 4-6, 6-8, also more than 8 hours
+            Do you also go hiking a lot at home or do you exercise regularly?
+            Are overnight stays in tents okay for you?
+            Do you have vertigo / are you free from dizziness at heights?
+        Only for expeditions:
+            Are you experienced in walking in rope teams?
+            Are you experienced in walking with crampons?
+            How experienced do you consider yourself when it comes to climbs? e.g.: Beginner, intermediate, very experienced, expert
+    )
+
+    climbing:
+        intro non technical 6000m 
+        intermediate 
+        advance
+    trekking
+    cycling
+
+    wildlife:
+        birding trips
+        mammal trips 
+    cultural trips
+    
+    GROUP TOURS
+TEAM
+    Tashi []{
+        Meet Tashi Wangail:
+        Born in the Mountains, Guiding Since 1988
+        Born in Ladakh in 1969, founder Tashi Wangail spent his childhood herding family livestock on high summer pastures—learning to track predators, spot birds, and read the mountains long before attending a monastery boarding school at age eleven.
+        His real education happened on the trails during school holidays, assisting trekking crews and picking up geography, natural history, and languages from international guests. After earning his mountaineering certificate from the Himalayan Mountaineering Institute (HMI), Tashi began guiding full-time in 1988 for leading tour operators from Europe, the USA, and Australia, before officially registering Gesar Travel in Leh in 2004.
+        Speaking seven languages (including English, German, Tibetan, and Ladakhi and just begun learning a few French vocabulary), Tashi has travelled extensively across all of India—from the far south to the Northeast, and across the western and central states—as well as Europe, North America, Mongolia, and Morocco. Today, as a father of three sons growing up in Austria, he splits his year between Europe and the Himalayas—spending around half the year with his boys, including two full months together in Ladakh every year.
+        This two-world perspective shapes every trip we design. Tashi personally accompanies most of our winter, spring, and autumn wildlife expeditions in Ladakh and wildlife safaris across India, while still heading into the mountains every week during peak summer season and summiting multiple 6,000m peaks every year.
+    }
+    tsering []{
+        Tsering Dolma organises all the requirements on your tours and at times, she also leads tours as guide. Since she is the only female working among a team of all men, she is therefore favoured with a high regard not just by the colleagues but our guests too feel that considerably. She is the mother of one son and comes from Nubra Valley like Tashi. Before she joined our team to work in tourism, she has worked for a few years in Police department of the state where she also got trained in mountaineering. This experience brings her in a group of a very few women belonging to Ladakh who can lead an expedition and trekking tours.
+    }
+    vajira []{
+        Vajira is the younger brother of Tsering Dolma and for several years been an integral part of the team. As a guide, he accompanies diverse tours not only in Ladakh but also in Sikkim, Himachal Pradesh, Uttarakhand, Tamil Nadu and many more regions in India. He is extremely diverse in his endeavors and holds a deep knowledge on Buddhism. He is also an excellent trekking guide and has accompanied motorbike tours as well. Since some time he also speaks good German and is continuously improving on his knowledge.
+    }
+    kalyan []{
+        Kalyan is our support from Zanskar. Like Vajira he has studied for many years in Karnataka and later he has been an abmitious and a very friendly guide in our team, guiding some outstanding cultural and trekking tours (specially in Zanskar ) where he belongs. He is very polite and always cheerful to enchanting our guests, they have been always enthusiastic about his honest nature; he always gives out his knowledge and is prepared to deliver the best. He also belongs to the good German speakers in the team.
+    }
+    Tsering Angmo []{
+        Angmo is another female support in our Ladakh team of which we are particularly proud. She is one of the very few women who has successfully completed the mountaineering training in its entirety and has already climbed several 6,000-meter peaks in India. She speaks some German and is characterized by her humor and great empathy.
+        Angmo comes like many from our Team from Nubra.
+    }
+    Sonam Dorjay  []{
+        Sonam Dorjay is not only one of the jewels in the team of Gesar Travel; he is also the older brother of Tashi Wangail. Being a father of three sons and a daughter he is a devout Buddhist himself, there can be hardly anyone who could have such deep insight into the religious side of Ladakh as he does. Many people, who were traveling with him, were delighted with his rather quiet, yet very warm and honest nature. As a trekking guide, he has accompanied many tours over the years and thus he knows almost all corners of Ladakh. More importantly, however, he accompanies our guests to his home, Nubra valley, where you always meet and greet people with him. These spontaneous encounters are extremely valuable and memorable.
+    }
+    Kunzang Lharjay []{
+      Kunsang has been a part of Gesar – Family since years. He started out as an assistant since our earliest treks. Today he is one of our best climbing guides who has been leading and climbing a vast number of peaks here in Ladakh successfully with our guests. Like Tashi Wangail he is from the village Khardong and also a good naturalist. Among his many qualities he is caring and attentive to everybody with a bright welcoming smile and because of his great sense of humor he is a popular guide among our guests. Since a few years he also does speak a little German.  
+    }
+    Gyalpo []{
+        Kunsang has been a part of Gesar – Family since years. He started out as an assistant since our earliest treks. Today he is one of our best climbing guides who has been leading and climbing a vast number of peaks here in Ladakh successfully with our guests. Like Tashi Wangail he is from the village Khardong and also a good naturalist. Among his many qualities he is caring and attentive to everybody with a bright welcoming smile and because of his great sense of humor he is a popular guide among our guests. Since a few years he also does speak a little German.
+    }
+BLOG:
+    (WILL PUT LATER JUST HAVE A PAGE AND PUT PICTURE (// MENTION THE PICTURE HERE) )
+CONTACT
+    Contact
+    For all questions regarding travel to Ladakh and India please contact us by mail.
+    We ask for your understanding if it sometimes takes a few days for us to reply, as we are a small team and are often out exploring.
+    E: office@gesar-travel.com
+adventure
+    trekking 
+    climbing:
+        trekking peaks (6000 above)
+        technical peaks ()
+    cycling
+
+culture:
+    explore ladakh culture with hikes
+    explore ladakh with festivals
+wildlife
+    birding 
+    mammals
+    flora.
+
+filming and locations logistics
+    previous works and assistances
+
+botique retreats and guided experience
+    personalized 

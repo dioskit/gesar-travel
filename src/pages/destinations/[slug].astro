@@ -1,12 +1,12 @@
 ---
-// Bhutan, Sikkim & Darjeeling and North India. Ladakh has its own, fuller page (ladakh.astro).
+// Bhutan and North India – pages still being built. Ladakh and Sikkim & Darjeeling have their own pages.
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import { destinations } from '../../data/destinations.js';
 
 export function getStaticPaths() {
   return destinations
-    .filter((d) => d.slug !== 'ladakh')
+    .filter((d) => d.building)
     .map((d) => ({ params: { slug: d.slug }, props: { d } }));
 }
 const { d } = Astro.props;
@@ -18,10 +18,15 @@ const { d } = Astro.props;
 
   <section class="section">
     <div class="wrap narrow">
+      <div class="building">
+        <span class="building__badge">Being built</span>
+        <h2>Our {d.name} page is on its way</h2>
+        <p>
+          We are still writing this page – highlights, best seasons, sample itineraries and a gallery will follow.
+          We already plan trips to {d.name}, so you are welcome to ask us now.
+        </p>
+      </div>
       {d.intro.map((p: string, i: number) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
-      <p class="note" style="margin-top:40px">
-        The full {d.name} page – highlights, best season, sample itineraries and gallery – is still being written.
-      </p>
       <div style="margin-top:40px; display:flex; gap:16px; flex-wrap:wrap">
         <a href="/contact/#inquiry" class="btn">Ask about {d.name}</a>
         <a href="/destinations/" class="btn btn--ghost">All destinations</a>
@@ -29,3 +34,9 @@ const { d } = Astro.props;
     </div>
   </section>
 </Base>
+
+<style>
+  .building { border: 1px solid var(--line); border-top: 4px solid var(--ochre); background: var(--white); padding: clamp(24px, 4vw, 40px); border-radius: var(--radius); margin-bottom: 56px; }
+  .building__badge { display: inline-block; font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ochre); color: var(--ink); padding: 5px 10px; border-radius: 2px; margin-bottom: 16px; }
+  .building h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+</style>

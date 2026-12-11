@@ -1,11 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
-import PostCard from '../../components/PostCard.astro';
 import Months from '../../components/Months.astro';
-import { getPosts } from '../../data/posts.js';
-
-const posts = getPosts().filter((p) => p.tags.includes('ladakh')).slice(0, 3);
 
 const facts = [
   ['Area', 'approx. 59,000 km²'],
@@ -16,108 +12,109 @@ const facts = [
   ['Climate', 'The only region of India untouched by the monsoon – dry, with little rain. Summer daytime temperatures can exceed 30 °C.'],
 ];
 
-const activities = [
-  ['Trekking', 'Easy village walks to remote, strenuous high-altitude routes – something for every level.'],
-  ['Expeditions', '6,000-metre peaks with experienced climbing guides from our own team.'],
-  ['Cycling', 'The Manali–Leh highway over four high passes, or mountain-bike routes along trekking trails.'],
-  ['Motorcycle', 'Classic Royal Enfield tours over the highest roads in the world.'],
+const active = [
+  { title: 'Climbing expeditions', text: '6,000-metre peaks for first-timers, intermediate and advanced climbers – led by HMI-certified guides from our own team.', image: '/images/site/ladakh-climbing.jpg', href: '/tours/#climbing' },
+  { title: 'Trekking', text: 'Easy village walks to remote, strenuous high-altitude traverses over 5,000-metre passes – something for every level.', image: '/images/site/ladakh-trekking.jpg', href: '/tours/#trekking' },
+  { title: 'Sightseeing & culture', text: 'Monasteries, palaces, festivals and village life – by jeep, with short walks and time to stop wherever you like.', image: '/images/site/ladakh-sightseeing.jpg', href: '/tours/#culture' },
+];
+
+const more = [
+  ['Cycling', 'The Manali–Leh highway over high passes, or mountain-bike routes along old trails.'],
+  ['Motorcycle', 'Classic Royal Enfield tours over some of the highest roads in the world.'],
   ['Rafting & riding', 'On the Indus and Zanskar rivers, on a pony, or on a Bactrian camel in Nubra.'],
   ['Slow travel', 'Meditation, yoga, or living and working with a Ladakhi family.'],
 ];
 
-const gallery = ['gompa', 'moon', 'river', 'maitreya', 'library', 'painter', 'novice', 'goats', 'mani', 'lake'];
+// Shown in this order. To change the order, rename the files (ladakh-gallery-01.jpg, -02, …).
+const gallery = Array.from({ length: 12 }, (_, i) => `/images/site/ladakh-gallery-${String(i + 1).padStart(2, '0')}.jpg`);
 ---
-<Base title="Ladakh" overlayHeader description="Ladakh – our home. Monasteries, high desert, trekking and expeditions in India’s far north.">
-  <Hero image="/images/temp/ladakh-phuktal.jpg" eyebrow="Destinations" title="Ladakh">
+<Base title="Ladakh" overlayHeader description="Ladakh – our home. Monasteries, high desert, wildlife, trekking and expeditions in India’s far north.">
+  <Hero image="/images/site/ladakh-hero.jpg" eyebrow="Destinations" title="Ladakh" position="center 45%">
     <p>Our home – and a dreamland for anyone who loves the Himalayas.</p>
   </Hero>
 
-  <section class="section">
-    <div class="wrap split">
+  <nav class="pagenav" aria-label="On this page">
+    <div class="wrap pagenav__inner">
+      <a href="#about">About</a><a href="#facts">Facts</a><a href="#buddhism">Buddhism</a><a href="#people">People</a>
+      <a href="#active">Active</a><a href="#wildlife">Wildlife</a><a href="#boutique">Boutique</a><a href="#gallery">Gallery</a><a href="#stories">Stories</a>
+    </div>
+  </nav>
+
+  <!-- 1. About Ladakh -->
+  <section class="section" id="about">
+    <div class="wrap split split--wide-img">
       <div>
         <span class="eyebrow">Ladakh is our home</span>
-        <h2>Here we are the experts</h2>
-        <p class="lead">
-          Here we feel most at home, and here we know our way around better than anywhere else.
-        </p>
+        <h2>Here we are <span class="accent">the experts</span></h2>
+        <p class="lead">Here we feel most at home, and here we know our way around better than anywhere else.</p>
         <p>
-          Ladakh is a true alternative to Tibet: in its Buddhist monasteries religion is not put on for show, it is
-          lived. On the road you may meet soldiers and police – Ladakh is a sensitive border region – but they are
-          friendly towards foreign guests.
-        </p>
-      </div>
-      <div class="facts">
-        <h3>Facts &amp; figures</h3>
-        <dl>
-          {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
-        </dl>
-        <div class="season">
-          <span>Travel season</span>
-          <Months on={[5, 10]} best={[6, 7, 8, 9]} label="Ladakh travel season" />
-          <small><i class="b"></i>Best for trekking <i class="o"></i>Good for touring</small>
-        </div>
-        <a class="link-arrow" href="https://www.openstreetmap.org/?mlat=34.1526&mlon=77.5771#map=7/34.15/77.58" target="_blank" rel="noopener">View on map</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--slate">
-    <div class="wrap split split--reverse">
-      <div>
-        <span class="eyebrow">Little Tibet</span>
-        <h2>Where two great ranges meet</h2>
-        <p>
-          Ladakh lies in the far north of India, on the borders with Pakistan and China. Politically it is a <strong>Union Territory</strong>; geographically it continues the Tibetan plateau. Here, at altitudes from
+          Ladakh lies in the far north of India, on the borders with Pakistan and China. Politically it is a
+          <strong>Union Territory</strong>; geographically it continues the Tibetan plateau. Here, at altitudes from
           3,000 to over 7,000 metres, two of the mightiest mountain ranges meet: the <strong>Himalaya and the Karakoram</strong>.
         </p>
         <p>
-          It is also where Islam meets Tibetan Buddhism – the west of Ladakh is mainly Muslim, the east mainly Buddhist.
-          Ladakh is often called <strong>Little Tibet</strong>. In size that may be true, but Ladakh need not hide behind
-          its big brother: many Tibet travellers value it for a living, active culture they no longer find in Tibet.
+          “High mountain desert” sounds barren. Wrong. Green oasis valleys between rugged mountains, the high plains of
+          the <strong>Changthang</strong>, turquoise lakes above 4,000 m, sand dunes with Bactrian camels in <strong>Nubra</strong>
+          and remote villages in legendary <strong>Zanskar</strong> – the intense light paints colour even on bare rock.
         </p>
       </div>
-      <img src="/images/temp/ladakh-monks.jpg" alt="Monks and a young novice at prayer in a monastery assembly hall" class="ratio-4-3" loading="lazy" />
+      <img src="/images/site/ladakh-about.jpg" alt="A whitewashed monastery and fort on a ridge in Ladakh" class="ratio-4-3" loading="lazy" />
     </div>
   </section>
 
-  <section class="section">
+  <!-- 2. Facts & figures -->
+  <section class="section section--paper" id="facts">
     <div class="wrap">
-      <div class="trio">
-        <div>
-          <span class="eyebrow">Monasteries</span>
-          <h2>The heart of Tibetan Buddhism</h2>
-          <p>
-            Monasteries top the list of sights – and there are almost as many as villages, since nearly every village
-            has one. <strong>Thiksey</strong> (one of the most beautiful), <strong>Hemis</strong> (the richest) and <strong>Alchi</strong> (one of the oldest) are the three no traveller should miss.
-          </p>
-          <p>
-            History lovers will find palaces of former kings, ruined fortresses, ancient rock carvings and the
-            lingering spirit of the old caravan routes.
-          </p>
+      <span class="eyebrow">Facts &amp; figures</span>
+      <h2>Ladakh at a glance</h2>
+      <div class="facts-grid">
+        <div class="maps">
+          <div class="photo-placeholder map-ph">Map picture to come – Ladakh in India</div>
+          <div class="photo-placeholder map-ph">Map picture to come – regions of Ladakh</div>
+          <a class="link-arrow" href="https://www.openstreetmap.org/?mlat=34.1526&mlon=77.5771#map=7/34.15/77.58" target="_blank" rel="noopener">Open an interactive map</a>
         </div>
-        <div class="trio__imgs">
-          <img src="/images/temp/ladakh-basgo.jpg" alt="Basgo fort under a rainbow" loading="lazy" />
-          <img src="/images/temp/ladakh-thiksey.jpg" alt="Thiksey monastery with white chortens" loading="lazy" />
-        </div>
-        <div>
-          <span class="eyebrow">Landscapes</span>
-          <h3>A desert full of colour</h3>
-          <p>
-            “High mountain desert” sounds like a dull, barren land. Wrong. The intense sunlight paints colour even on
-            bare rock. Green oasis valleys between rugged mountains, the high plains of the <strong>Changthang</strong>,
-            turquoise salt lakes above 4,000 m, sand dunes with Bactrian camels in <strong>Nubra</strong>, and remote
-            villages in legendary <strong>Zanskar</strong> – this fascinates far more than just photographers.
-          </p>
+        <div class="facts">
+          <dl>
+            {facts.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+          </dl>
+          <div class="season">
+            <span>Travel season</span>
+            <Months on={[5, 10]} best={[6, 7, 8, 9]} label="Ladakh travel season" />
+            <small><i class="b"></i>Best for trekking <i class="o"></i>Good for touring</small>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--paper">
+  <!-- 3. Tibetan Buddhism -->
+  <section class="section section--slate" id="buddhism">
+    <div class="wrap split split--reverse">
+      <div>
+        <span class="eyebrow">Little Tibet</span>
+        <h2>Where Buddhism is <span class="accent">lived</span>, not staged</h2>
+        <p>
+          Ladakh is often called <strong>Little Tibet</strong> – and a true alternative to it. In its monasteries religion
+          is not put on for show, it is lived. Nearly every village has its gompa; <strong>Thiksey</strong> (one of the most
+          beautiful), <strong>Hemis</strong> (the richest) and <strong>Alchi</strong> (one of the oldest) are the three no
+          traveller should miss.
+        </p>
+        <p>
+          It is also where Islam meets Tibetan Buddhism – the west of Ladakh is mainly Muslim, the east mainly Buddhist.
+          Many Tibet travellers value Ladakh for a living, active culture they no longer find in Tibet. Masked dances at
+          the monastery festivals, butter lamps in the assembly halls and prayer flags on every pass are part of daily life.
+        </p>
+      </div>
+      <img src="/images/site/ladakh-buddhism.jpg" alt="A monk in red robes at a monastery" class="ratio-4-3" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- 4. People -->
+  <section class="section" id="people">
     <div class="wrap split split--wide-img">
       <div>
-        <span class="eyebrow">The people</span>
-        <h2>And then, of course, the Ladakhis</h2>
+        <span class="eyebrow">People of Ladakh</span>
+        <h2>And then, of course, <span class="accent">the Ladakhis</span></h2>
         <p>
           Friendly but never pushy, quiet rather than loud – just like their land. Life at altitude under a fierce sun
           has left its mark, yet Ladakhis love to laugh, even at work, of which there is plenty in summer. Meeting them
@@ -125,74 +122,135 @@ const gallery = ['gompa', 'moon', 'river', 'maitreya', 'library', 'painter', 'no
         </p>
         <p><strong>All this can be discovered on foot, by jeep, motorcycle or bicycle. The only thing you need is time.</strong></p>
       </div>
-      <img src="/images/temp/ladakh-farmer.jpg" alt="A Ladakhi farmer smiling during the barley harvest" class="ratio-4-3" loading="lazy" />
+      <img src="/images/site/ladakh-people.jpg" alt="A Ladakhi woman drying apricots on a rooftop" class="ratio-4-3" loading="lazy" />
     </div>
   </section>
 
-  <section class="section">
+  <!-- 5. Experience Ladakh actively -->
+  <section class="section section--paper" id="active">
     <div class="wrap">
-      <div class="center narrow" style="margin-bottom:56px">
+      <div class="narrow" style="margin-bottom:48px">
         <span class="eyebrow">Experience Ladakh actively</span>
-        <h2>Expeditions, trekking, sightseeing and more</h2>
+        <h2>Climbing, trekking, sightseeing <span class="accent">and more</span></h2>
         <p class="lead">
           Ladakh is a paradise for mountain lovers. Only on foot can you reach remote villages, passes hung with prayer
           flags, and monasteries clinging to the rock like eagles’ nests.
         </p>
       </div>
-      <div class="grid grid--3 acts">
-        {activities.map(([t, d]) => (<div class="act"><h3>{t}</h3><p>{d}</p></div>))}
+      <div class="active">
+        {active.map((a) => (
+          <a href={a.href} class="active__card reveal">
+            <img src={a.image} alt="" loading="lazy" />
+            <div><h3>{a.title}</h3><p>{a.text}</p><span class="link-arrow">See trips</span></div>
+          </a>
+        ))}
       </div>
-      <div class="center" style="margin-top:48px">
-        <a href="/contact/#inquiry" class="btn">Plan your Ladakh trip</a>
+      <dl class="more">
+        {more.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 6. Wildlife -->
+  <section class="section" id="wildlife">
+    <div class="wrap split">
+      <img src="/images/site/wildlife-snowleopard.jpg" alt="A snow leopard among boulders in Ladakh" class="ratio-4-3" loading="lazy" />
+      <div>
+        <span class="eyebrow">Wildlife in Ladakh</span>
+        <h2>The kingdom of the <span class="accent">snow leopard</span></h2>
+        <p>
+          In winter, snow leopards come down into the valleys of Hemis National Park and Ulley – the best chance anywhere
+          to see the “ghost of the mountains”. Himalayan wolves, lynx, ibex and blue sheep share the same slopes, while
+          kiang roam the Changthang and black-necked cranes breed on its lakes in summer.
+        </p>
+        <div class="season">
+          <span>Snow leopard season</span>
+          <Months on={[11, 4]} best={[12, 1, 2, 3]} label="Snow leopard season" />
+        </div>
+        <div class="btns">
+          <a href="/tours/#wildlife" class="btn">Wildlife expeditions</a>
+          <a href="/wildlife/" class="btn btn--ghost">Field guide: what, where, when</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--paper">
+  <!-- 7. Boutique tours -->
+  <section class="section section--slate" id="boutique">
+    <div class="wrap split split--reverse">
+      <div>
+        <span class="eyebrow">Boutique tours</span>
+        <h2>Wild days, <span class="accent">comfortable nights</span></h2>
+        <p>
+          Not every journey has to mean tents. Pair private, expert-led day hikes through dramatic landscapes with stays in
+          intimate heritage houses, boutique retreats and handpicked guesthouses – at an unhurried pace, entirely around you.
+        </p>
+        <a href="/tours/#boutique" class="btn btn--light">Boutique retreats</a>
+      </div>
+      <img src="/images/site/ladakh-boutique.jpg" alt="A garden retreat with trees and a stone wall in Ladakh" class="ratio-4-3" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- 8. Gallery (fixed order) -->
+  <section class="section section--paper" id="gallery">
     <div class="wrap">
       <span class="eyebrow">Gallery</span>
       <h2>Ladakh in pictures</h2>
       <div class="gallery">
-        {gallery.map((g) => <img src={`/images/temp/gallery-${g}.jpg`} alt="" loading="lazy" />)}
+        {gallery.map((src, i) => <img src={src} alt="" loading="lazy" class:list={{ wide: i % 5 === 0 }} />)}
       </div>
     </div>
   </section>
 
-  {posts.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <span class="eyebrow">From the blog</span>
-        <h2>Stories from Ladakh</h2>
-        <div class="grid grid--3" style="margin-top:40px">
-          {posts.map((p) => <PostCard {...p} />)}
-        </div>
-      </div>
-    </section>
-  )}
+  <!-- 9. Blog -->
+  <section class="section" id="stories">
+    <div class="wrap narrow center">
+      <span class="eyebrow">From the blog</span>
+      <h2>Stories from Ladakh</h2>
+      <p class="lead">Travel stories, festival reports and trail notes are coming soon.</p>
+      <a href="/blog/" class="link-arrow">Visit the blog</a>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .facts { background: var(--paper); padding: clamp(28px, 4vw, 44px); border-radius: var(--radius); }
+  .pagenav { position: sticky; top: 71px; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .pagenav__inner { display: flex; gap: 22px; overflow-x: auto; padding-top: 14px; padding-bottom: 14px; scrollbar-width: none; }
+  .pagenav a { flex: none; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .pagenav a:hover { color: var(--forest); }
+  section[id] { scroll-margin-top: 120px; }
+
+  .facts-grid { display: grid; gap: 32px; margin-top: 40px; }
+  @media (min-width: 900px) { .facts-grid { grid-template-columns: 6fr 5fr; align-items: start; } }
+  .maps { display: grid; gap: 16px; }
+  .map-ph { aspect-ratio: 16 / 10; }
+  .facts { background: var(--white); padding: clamp(28px, 4vw, 44px); border-radius: var(--radius); border: 1px solid var(--line); }
   .facts dl { margin: 0 0 24px; }
-  .facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saffron-deep); }
-  .facts dd { margin: 2px 0 14px; color: var(--ink-soft); font-size: 0.95rem; line-height: 1.55; }
-  .season { margin: 0 0 24px; }
-  .season > span { display: block; margin-bottom: 8px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--saffron-deep); }
-  .season :global(.months span) { background: var(--white); }
-  .season :global(.months span.on) { background: var(--flag-green); }
-  .season :global(.months span.best) { background: var(--saffron); }
+  .facts dl div { border-bottom: 1px solid var(--line); padding: 10px 0; display: grid; gap: 2px; }
+  .facts dt { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--forest); }
+  .facts dd { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.5; }
+  .season { margin: 24px 0; }
+  .season > span { display: block; margin-bottom: 8px; font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--forest); }
+  .section--slate .season > span { color: var(--ochre); }
   .season small { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: .78rem; color: var(--ink-soft); }
   .season i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-  .season i.b { background: var(--saffron); } .season i.o { background: var(--flag-green); margin-left: 10px; }
+  .season i.b { background: var(--ochre); } .season i.o { background: var(--forest-light); margin-left: 10px; }
 
-  .trio { display: grid; gap: 48px; }
-  @media (min-width: 960px) { .trio { grid-template-columns: 1fr 1fr 1fr; align-items: center; } }
-  .trio__imgs { display: grid; gap: 20px; }
-  .trio__imgs img { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; border-radius: var(--radius); }
+  .active { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .active__card { display: flex; flex-direction: column; text-decoration: none; background: var(--white); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: border-color .2s; }
+  .active__card:hover { border-color: var(--forest); }
+  .active__card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .active__card > div { padding: 24px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .active__card p { color: var(--ink-soft); font-size: 1rem; flex: 1; }
+  .active__card .link-arrow { align-self: start; margin-top: 12px; }
+  .more { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 48px 0 0; }
+  .more div { border-top: 3px solid var(--ochre); padding-top: 14px; }
+  .more dt { font: 800 1.05rem var(--display); letter-spacing: -.01em; margin-bottom: 6px; }
+  .more dd { margin: 0; color: var(--ink-soft); font-size: .95rem; }
 
-  .act { border-top: 2px solid var(--saffron); padding-top: 20px; }
-  .act p { color: var(--ink-soft); font-size: 0.95rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-  .gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); margin-top: 40px; }
-  .gallery img { aspect-ratio: 3 / 2; width: 100%; object-fit: cover; border-radius: var(--radius); }
+  .gallery { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); grid-auto-flow: dense; margin-top: 40px; }
+  .gallery img { aspect-ratio: 3 / 2; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+  @media (min-width: 760px) { .gallery img.wide { grid-column: span 2; grid-row: span 2; } }
 </style>

@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import JourneyItem from '../../components/JourneyItem.astro';
+import WhatsAppIcon from '../../components/WhatsAppIcon.astro';
+import { tourGroups, filmingWorks } from '../../data/tours.js';
+import { reviews } from '../../data/reviews.js';
+import { whatsappLink } from '../../data/site.js';
+const filmQuote = reviews.find((r) => r.name === 'Rodd');
+---
+<Base title="Tours" overlayHeader description="Adventure, wildlife, culture, boutique and filming tours in Ladakh, Zanskar, Bhutan, Sikkim and across India – every one tailored to you.">
+  <Hero image="/images/site/journeys-hero.jpg" eyebrow="Tours" title="Where shall we <span class='accent'>take you?</span>" position="center 40%">
+    <p>Adventure, wildlife and culture – each trip below is a starting point that we shape to your dates, pace and group.</p>
+  </Hero>
+
+  <nav class="jnav" aria-label="Kinds of tour">
+    <div class="wrap jnav__inner">
+      <a href="/individual-tours/" class="jnav__flag">Individual tours ★</a>
+      {tourGroups.map((g) => <a href={`#${g.id}`}>{g.label}</a>)}
+      <a href="/group-tours/">Group tours</a>
+    </div>
+  </nav>
+
+  <!-- Flagship -->
+  <section class="section flagship">
+    <div class="wrap flagship__inner">
+      <div>
+        <span class="eyebrow">Our flagship service</span>
+        <h2>Every tour is <span class="accent">individual</span></h2>
+      </div>
+      <div>
+        <p class="lead">You decide the length, the group and the activities – we design the trip around you. Nothing on this page is a fixed package.</p>
+        <a href="/individual-tours/" class="btn">How individual tours work</a>
+      </div>
+    </div>
+  </section>
+
+  {tourGroups.map((g, gi) => (
+    <section id={g.id} class:list={['section', 'tgroup', { 'section--paper': gi % 2 === 0 }]}>
+      <div class="wrap tgroup__grid">
+        <header class="tgroup__head">
+          <img src={g.image} alt="" loading="lazy" />
+          <span class="eyebrow">{String(gi + 1).padStart(2, '0')} · {g.label}</span>
+          <h2>{g.title}</h2>
+          <p>{g.intro}</p>
+          <ul class="tgroup__toc">
+            {g.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
+          </ul>
+        </header>
+        <div>
+          {g.sections.map((s) => (
+            <div class="tsection" id={s.id}>
+              <h3>{s.title}</h3>
+              {s.intro && <p class="tsection__intro">{s.intro}</p>}
+              {s.levels ? (
+                s.levels.map((lv, li) => (
+                  <div class="level">
+                    <span class="level__tag">Level {li + 1} · {lv.title}</span>
+                    <ol class="jlist">{lv.journeys.map((j) => <JourneyItem j={j} />)}</ol>
+                  </div>
+                ))
+              ) : s.journeys.length > 0 ? (
+                <ol class="jlist">{s.journeys.map((j) => <JourneyItem j={j} />)}</ol>
+              ) : (
+                <div class="soon">
+                  {s.image && <img src={s.image} alt="" loading="lazy" />}
+                  <p class="note">{s.placeholder}</p>
+                  <a href={whatsappLink(`Hello Gesar Travel! I’m interested in ${s.title.toLowerCase()} – what can you offer?`)} target="_blank" rel="noopener" class="ask"><WhatsAppIcon size={18} /> Ask us anyway</a>
+                </div>
+              )}
+            </div>
+          ))}
+
+          {g.id === 'filming' && (
+            <div class="tsection" id="filming-works">
+              <h3>Previous works &amp; assistance</h3>
+              <ul class="works">
+                {filmingWorks.map((w) => <li><b>{w.title}</b><span>{w.kind}</span><em>{w.note}</em></li>)}
+              </ul>
+              <p class="note">More productions to be added.</p>
+              {filmQuote && (
+                <figure class="fquote">
+                  <blockquote>“{filmQuote.text}”</blockquote>
+                  <figcaption>{filmQuote.name} · {filmQuote.context} · Google review</figcaption>
+                </figure>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <hr class="flagline" />
+  <section class="section section--slate">
+    <div class="wrap narrow center">
+      <span class="eyebrow">Not quite it?</span>
+      <h2>Every trip here is a <span class="accent">starting point</span></h2>
+      <p class="lead">Mix a trek with a wildlife week, add a festival, slow it down or make it harder. Tell us what you have in mind and we’ll design it with you.</p>
+      <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin-top:32px">
+        <a href="/contact/#inquiry" class="btn btn--saffron">Build your trip</a>
+        <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn--wa"><WhatsAppIcon />WhatsApp us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jnav { position: sticky; top: 71px; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .jnav__inner { display: flex; gap: 8px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; scrollbar-width: none; }
+  .jnav a { flex: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 2px; text-decoration: none;
+    font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+  .jnav a:hover { border-color: var(--forest); color: var(--forest); }
+  .jnav .jnav__flag { background: var(--forest); border-color: var(--forest); color: var(--white); }
+  .jnav .jnav__flag:hover { background: var(--forest-light); color: var(--white); }
+
+  .flagship { padding: clamp(48px, 7vw, 88px) 0; }
+  .flagship__inner { display: grid; gap: 24px 64px; align-items: end; }
+  @media (min-width: 900px) { .flagship__inner { grid-template-columns: 1fr 1fr; } }
+  .flagship h2 { margin: 0; }
+  .flagship .btn { margin-top: 20px; }
+
+  .tgroup, .tsection { scroll-margin-top: 130px; }
+  .tgroup__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .tgroup__head { position: sticky; top: 140px; }
+  .tgroup__head img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); margin-bottom: 24px; }
+  .tgroup__head p { color: var(--ink-soft); }
+  .tgroup__toc { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 6px; }
+  .tgroup__toc a { font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--forest); text-decoration: none; border-bottom: 2px solid var(--ochre); }
+
+  .tsection + .tsection { margin-top: 56px; }
+  .tsection h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); margin-bottom: 14px; }
+  .tsection__intro { color: var(--ink-soft); }
+  .jlist { margin: 0; padding: 0; counter-reset: j; }
+  .level + .level { margin-top: 32px; }
+  .level__tag { display: inline-block; margin: 8px 0 10px; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--forest); color: var(--white); padding: 5px 10px; border-radius: 2px; }
+  .soon { display: grid; gap: 14px; }
+  .soon img { width: 100%; max-width: 520px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); }
+  .ask { display: inline-flex; align-items: center; gap: 6px; color: #128c4a; font-weight: 600; text-decoration: none; }
+
+  .works { list-style: none; margin: 0 0 16px; padding: 0; }
+  .works li { display: grid; grid-template-columns: auto auto 1fr; gap: 12px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line); }
+  .works b { font: 800 1.1rem var(--display); }
+  .works span { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .works em { font-style: normal; color: var(--ink-soft); }
+  .fquote { margin: 32px 0 0; padding: 28px; background: var(--forest); color: var(--white); border-radius: var(--radius); }
+  .fquote blockquote { margin: 0 0 14px; font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; }
+  .fquote figcaption { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+
+  @media (max-width: 860px) {
+    .tgroup__grid { grid-template-columns: 1fr; }
+    .tgroup__head { position: static; }
+    .tgroup__head img { aspect-ratio: 16 / 9; }
+  }
+</style>

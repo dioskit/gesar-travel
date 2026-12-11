@@ -35,7 +35,7 @@ import { team, founder, crewValues } from '../data/team.js';
         <span class="eyebrow">Meet {founder.name} · {founder.role}</span>
         <h2>Born in the mountains, <span class="accent">guiding since 1988</span></h2>
         {founder.bio.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
-        <a href="/journeys/#wildlife" class="btn btn--ghost">Journeys Tashi leads himself</a>
+        <a href="/tours/#mammals" class="btn btn--ghost">Trips Tashi leads himself</a>
       </div>
     </div>
   </section>
@@ -69,10 +69,13 @@ import { team, founder, crewValues } from '../data/team.js';
     <div class="wrap grid grid--3 team">
       {team.map((m) => (
         <article>
-          <img src={m.image} alt={`Portrait of ${m.name}`} loading="lazy" />
+          {m.image
+            ? <img src={m.image} alt={`Portrait of ${m.name}`} loading="lazy" />
+            : <div class="photo-placeholder avatar-ph">Photo to come</div>}
           <h3>{m.name}</h3>
           <span class="eyebrow">{m.role}</span>
           {m.bio.map((p) => <p>{p}</p>)}
+          {m.placeholder && <p class="note">{m.placeholder}</p>}
         </article>
       ))}
     </div>
@@ -85,7 +88,7 @@ import { team, founder, crewValues } from '../data/team.js';
   .founder__side img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
   .founder__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 28px 0 0; }
   .founder__facts div { border-top: 2px solid var(--saffron); padding-top: 10px; }
-  .founder__facts dt { font-family: var(--serif); font-size: 2.2rem; line-height: 1; }
+  .founder__facts dt { font-family: var(--display); font-weight: 900; letter-spacing: -0.03em; font-size: 2.2rem; line-height: 1; }
   .founder__facts dd { margin: 6px 0 0; color: var(--ink-soft); font-size: 0.9rem; }
   .founder__text h2 { margin-bottom: 28px; }
   .founder__text p { color: var(--ink-soft); }
@@ -97,12 +100,13 @@ import { team, founder, crewValues } from '../data/team.js';
   .crew__values { list-style: none; margin: clamp(40px, 6vw, 72px) 0 0; padding: 0; counter-reset: v;
     display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
   .crew__values li { counter-increment: v; border-top: 1px solid rgba(255, 255, 255, 0.25); padding-top: 20px; }
-  .crew__values li::before { content: counter(v, decimal-leading-zero); display: block; font-family: var(--serif); font-size: 2.4rem; color: var(--saffron); line-height: 1; margin-bottom: 16px; }
+  .crew__values li::before { content: counter(v, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 2.4rem; color: var(--saffron); line-height: 1; margin-bottom: 16px; }
   .crew__values h3 { font-size: 1.25rem; margin-bottom: 10px; }
   .crew__values p { color: rgba(255, 255, 255, 0.75); font-size: 0.95rem; margin: 0; }
 
   .team { gap: 64px 40px; margin-top: 48px; }
   .team img { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-bottom: 24px; }
+  .avatar-ph { width: 160px; height: 160px; border-radius: 50%; margin-bottom: 24px; }
   .team h3 { margin-bottom: 6px; }
   .team .eyebrow { margin-bottom: 16px; }
   .team p { color: var(--ink-soft); font-size: 0.95rem; }

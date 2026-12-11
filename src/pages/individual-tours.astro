@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 ---
 <Base title="Individual Tours" overlayHeader description="Tailor-made journeys in the Himalayas – you decide the length, group size and activities, we make it happen.">
-  <Hero image="/images/temp/individual-girl.jpg" eyebrow="Individual tours" title="Do only what you really want to do" position="center 35%" />
+  <Hero image="/images/site/individual-hero.jpg" eyebrow="Individual tours · our flagship" title="Do only what you <span class='accent'>really want</span> to do" position="center 50%" />
 
   <section class="section">
     <div class="wrap split">
@@ -29,27 +29,49 @@ import Hero from '../components/Hero.astro';
   </section>
 
   <section class="section section--paper">
+    <div class="wrap photos">
+      <img src="/images/site/ladakh-trekking.jpg" alt="A trekker beneath prayer flags on a Ladakhi pass" loading="lazy" />
+      <img src="/images/site/journey-homestay.jpg" alt="Village life in Ladakh" loading="lazy" />
+      <img src="/images/site/ladakh-climbing.jpg" alt="Snow peaks of the Nun Kun massif" loading="lazy" />
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap split">
       <div>
-        <span class="eyebrow">What to include</span>
-        <h2>What should I put in my inquiry?</h2>
-        <p>
-          The more detail you give us, the better we can put together a trip that really suits you. Our inquiry form
-          asks about:
+        <span class="eyebrow">Your inquiry</span>
+        <h2>What should I include in my inquiry?</h2>
+        <p class="lead">
+          The more detailed you describe what you have in mind, the more likely it is that we can put together a trip
+          that really suits you. So feel free to be a little more detailed.
         </p>
-        <ul class="ticks">
-          <li>Where you want to go and what the trip should be about</li>
-          <li>How long, how many people, and when you’d like to travel</li>
-          <li>Whether domestic or international flights should be included</li>
-          <li>Which kinds of accommodation suit you – from luxury hotels to simple farm homestays and deluxe camps</li>
-          <li><strong>Trekking:</strong> daily walking hours, fitness, tents, and comfort with heights</li>
-          <li><strong>Expeditions:</strong> rope-team and crampon experience, and your climbing level</li>
-        </ul>
-      </div>
-      <div class="cta-box">
-        <h3>How does it work?</h3>
-        <p>Fill in our inquiry form, or simply email us and tell us about your travel plans.</p>
         <a href="/contact/#inquiry" class="btn">Start your inquiry</a>
+      </div>
+      <div class="qs">
+        <h4>For every trip</h4>
+        <ul class="ticks">
+          <li>Your name and e-mail</li>
+          <li>Where do you want to go?</li>
+          <li>What activities should define your trip?</li>
+          <li>How long may your trip last?</li>
+          <li>For how many people should we plan the trip?</li>
+          <li>Should national and/or international flights be included?</li>
+          <li>What season or month would you like to travel? Do you already have an exact date in mind?</li>
+          <li>Which accommodation may be included? e.g. luxury hotels, standard hotels, clean guesthouses, deluxe homestays, homestays with farmers (very simple), deluxe camps (tents with beds), lodges.</li>
+        </ul>
+        <h4>Only for trekking trips</h4>
+        <ul class="ticks">
+          <li>What is the maximum number of hours per day you can walk? e.g. maximum 4, 4–6, 6–8, or more than 8 hours</li>
+          <li>Do you also go hiking a lot at home, or do you exercise regularly?</li>
+          <li>Are overnight stays in tents okay for you?</li>
+          <li>Do you suffer from vertigo, or are you free from dizziness at heights?</li>
+        </ul>
+        <h4>Only for expeditions</h4>
+        <ul class="ticks">
+          <li>Are you experienced in walking in rope teams?</li>
+          <li>Are you experienced in walking with crampons?</li>
+          <li>How experienced do you consider yourself when it comes to climbs? e.g. beginner, intermediate, very experienced, expert</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -58,11 +80,16 @@ import Hero from '../components/Hero.astro';
 <style>
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 24px; }
   .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
-  .steps li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-family: var(--serif); font-size: 2rem; color: var(--saffron-deep); line-height: 1; }
-  .steps strong { font-family: var(--serif); font-weight: 400; font-size: 1.3rem; }
+  .steps li::before { content: counter(s, decimal-leading-zero); grid-row: span 2; font-family: var(--mono); font-size: 1.1rem; padding-top: 4px; color: var(--forest); line-height: 1; }
+  .steps strong { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; font-size: 1.3rem; }
   .steps span { color: var(--ink-soft); }
   .ticks { padding: 0; list-style: none; }
   .ticks li { position: relative; padding-left: 28px; margin-bottom: 10px; }
-  .ticks li::before { content: '✓'; position: absolute; left: 0; color: var(--saffron-deep); font-weight: 700; }
-  .cta-box { background: var(--white); padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); }
+  .ticks li::before { content: ''; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--ochre); }
+  .photos { display: grid; gap: 16px; grid-template-columns: 2fr 1fr 1fr; }
+  .photos img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+  @media (max-width: 760px) { .photos { grid-template-columns: 1fr 1fr; } .photos img:first-child { grid-column: span 2; } }
+  .qs h4 { margin: 0 0 12px; }
+  .qs ul + h4 { margin-top: 32px; }
+  .ticks li { font-family: var(--serif); font-size: 1.08rem; line-height: 1.5; }
 </style>
