@@ -35,7 +35,7 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
         <a href={whatsappLink()} class="nav__wa" target="_blank" rel="noopener" aria-label="WhatsApp us">
           <WhatsAppIcon /><span>WhatsApp</span>
         </a>
-        <a href="/contact/#inquiry" class="btn btn--saffron nav__cta">Plan a trip</a>
+        <a href="/contact/" class="btn btn--saffron nav__cta">Plan a trip</a>
       </div>
     </nav>
   </div>
@@ -73,6 +73,7 @@ const isActive = (href: string) => href !== '/' && path.startsWith(href);
     max-width: 1400px; margin: 0 auto; padding: 14px var(--gutter);
   }
   .header__logo { text-decoration: none; }
+  .header--overlay:not(.is-scrolled):not(.is-open) .header__logo :global(.logo) { color: var(--white); }
 
   .nav > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
   .nav a { text-decoration: none; }

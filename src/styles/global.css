@@ -198,14 +198,5 @@ main p.lead { font-size: clamp(1.25rem, 1.8vw, 1.45rem); line-height: 1.5; }
   html { scroll-behavior: auto; }
 }
 
-/* Month strip: 12 cells, highlighted months are .on */
-.months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; }
-.months span {
-  display: grid; place-items: center; height: 26px; border-radius: 2px;
-  font: 500 0.62rem var(--mono); letter-spacing: .04em; color: var(--muted); background: var(--stone);
-}
-.months span.on { background: var(--forest-light); color: var(--white); }
-.months span.best { background: var(--ochre); color: var(--ink); }
-
 :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

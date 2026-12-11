@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import DestinationPanels from '../components/DestinationPanels.astro';
 import AltitudeGauge from '../components/AltitudeGauge.astro';
-import Months from '../components/Months.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { whatsappLink } from '../data/site.js';
 import { reviews, googleRating } from '../data/reviews.js';
@@ -37,7 +36,7 @@ const stats = [
       <div class="hero__row reveal reveal-delay-2">
         <p>Tailor-made travel, trekking and expeditions in Ladakh, Bhutan, Sikkim and North India – planned by the people who live here.</p>
         <div class="hero__ctas">
-          <a href="/contact/#inquiry" class="btn btn--light">Build your trip</a>
+          <a href="/contact/" class="btn btn--light">Plan your trip</a>
           <a href={whatsappLink()} target="_blank" rel="noopener" class="hero__wa"><WhatsAppIcon /> Ask us on WhatsApp</a>
         </div>
       </div>
@@ -233,11 +232,7 @@ const stats = [
       <div class="reveal">
         <span class="eyebrow">Wildlife collection</span>
         <h2>Snow leopards, kiangs <span class="accent">&amp; cranes</span></h2>
-        <p class="lead">What you can see, where to find it – and in which months.</p>
-        <div class="season">
-          <span>Snow leopard in Hemis &amp; Ulley</span>
-          <Months on={[11, 4]} best={[12, 1, 2, 3]} label="Snow leopard season" />
-        </div>
+        <p class="lead">What you can see, and where to find it.</p>
         <a href="/wildlife/" class="btn btn--light" style="margin-top:28px">Explore the wildlife</a>
       </div>
       <img src="/images/site/wildlife-snowleopard.jpg" alt="A snow leopard among boulders in Ladakh" class="ratio-3-2 reveal reveal-delay-1" loading="lazy" />
@@ -249,7 +244,7 @@ const stats = [
     <div class="wrap plan__inner">
       <h2 class="reveal">Ready when you are. <span class="accent">Tell us your dream trip.</span></h2>
       <div class="plan__ctas reveal reveal-delay-1">
-        <a href="/contact/#inquiry" class="btn btn--saffron">Build your trip – 2 minutes</a>
+        <a href="/contact/" class="btn btn--saffron">Get in touch</a>
         <a href={whatsappLink()} target="_blank" rel="noopener" class="btn btn--wa"><WhatsAppIcon /> WhatsApp us</a>
       </div>
     </div>
@@ -380,11 +375,6 @@ const stats = [
   .way h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
   .way p { color: rgba(255,255,255,.85); max-width: 40ch; }
 
-  .season { margin-top: 28px; max-width: 420px; }
-  .season > span { display: block; margin-bottom: 8px; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--saffron); }
-  .section--slate :global(.months span) { background: rgba(255,255,255,.08); color: rgba(255,255,255,.6); }
-  .section--slate :global(.months span.on) { background: var(--forest-light); color: var(--white); }
-  .section--slate :global(.months span.best) { background: var(--saffron); color: var(--ink); }
 
   /* Plan CTA */
   .plan { background: var(--paper); padding: clamp(80px, 12vw, 150px) 0; }

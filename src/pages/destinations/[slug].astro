@@ -28,7 +28,7 @@ const { d } = Astro.props;
       </div>
       {d.intro.map((p: string, i: number) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
       <div style="margin-top:40px; display:flex; gap:16px; flex-wrap:wrap">
-        <a href="/contact/#inquiry" class="btn">Ask about {d.name}</a>
+        <a href="/contact/" class="btn">Ask about {d.name}</a>
         <a href="/destinations/" class="btn btn--ghost">All destinations</a>
       </div>
     </div>

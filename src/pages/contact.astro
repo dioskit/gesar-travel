@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
-import InquiryForm from '../components/InquiryForm.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import { contact, whatsappLink } from '../data/site.js';
 import { googleRating } from '../data/reviews.js';
 ---
-<Base title="Contact" description="Contact Gesar Travel in Leh, Ladakh – by e-mail at office@gesar-travel.com, with the trip builder, or on WhatsApp.">
+<Base title="Contact" description="Contact Gesar Travel in Leh, Ladakh – by e-mail at office@gesar-travel.com or on WhatsApp.">
   <section class="section section--paper contact-top">
     <div class="wrap split">
       <div>
@@ -18,10 +17,10 @@ import { googleRating } from '../data/reviews.js';
           are often out exploring.
         </p>
         <div class="ways">
-          <a href="#inquiry" class="way">
-            <span class="way__n">01</span>
-            <strong>Build your trip</strong>
-            <span>Six quick steps – the answers arrive as an e-mail or WhatsApp.</span>
+          <a href={`mailto:${contact.email}?subject=${encodeURIComponent('Trip inquiry')}`} class="way">
+            <span class="way__n">@</span>
+            <strong>Write us an e-mail</strong>
+            <span>Tell us where, when, how long, how many – the more detail, the better.</span>
           </a>
           <a href={whatsappLink()} target="_blank" rel="noopener" class="way way--wa">
             <span class="way__n"><WhatsAppIcon size={22} /></span>
@@ -36,12 +35,6 @@ import { googleRating } from '../data/reviews.js';
         </div>
       </div>
       <img src="/images/site/contact-banner.jpg" alt="A guest relaxing beside a dining tent at a trekking camp in Ladakh" class="ratio-4-5" />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <InquiryForm />
     </div>
   </section>
 </Base>

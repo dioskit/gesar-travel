@@ -1,6 +1,6 @@
 ---
 import WhatsAppIcon from './WhatsAppIcon.astro';
-import { whatsappLink } from '../data/site.js';
+import { whatsappLink, contact } from '../data/site.js';
 interface Props { j: { title: string; text: string; tags?: string[]; tashi?: boolean } }
 const { j } = Astro.props;
 ---
@@ -13,7 +13,7 @@ const { j } = Astro.props;
   <p>{j.text}</p>
   <div class="journey__ask">
     <a href={whatsappLink(`Hello Gesar Travel! I’m interested in “${j.title}”. Could you tell me more?`)} target="_blank" rel="noopener" class="ask ask--wa"><WhatsAppIcon size={18} />Ask on WhatsApp</a>
-    <a href="/contact/#inquiry" class="ask">Plan it with the trip builder →</a>
+    <a href={`mailto:${contact.email}?subject=${encodeURIComponent(j.title)}`} class="ask">Ask by e-mail →</a>
   </div>
 </li>
 
